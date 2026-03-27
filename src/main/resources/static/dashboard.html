@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow · Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+
+    <!-- Sidebar será injetada pelo sidebar.js -->
+    <div class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <div class="topbar-title">Dashboard</div>
+                <div class="topbar-subtitle">Visão geral do andamento das tarefas</div>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="badge-date" id="dataHoje"></span>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal -->
+        <main class="page-body">
+
+            <!-- Cards de métricas -->
+            <div class="metrics-grid">
+
+                <div class="metric-card total">
+                    <div class="metric-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <div class="metric-value" id="total">0</div>
+                    <div class="metric-label">Total de Tarefas</div>
+                </div>
+
+                <div class="metric-card pendente">
+                    <div class="metric-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="metric-value" id="pendentes">0</div>
+                    <div class="metric-label">Pendentes</div>
+                </div>
+
+                <div class="metric-card andamento">
+                    <div class="metric-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="metric-value" id="andamento">0</div>
+                    <div class="metric-label">Em Andamento</div>
+                </div>
+
+                <div class="metric-card concluida">
+                    <div class="metric-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="metric-value" id="concluidas">0</div>
+                    <div class="metric-label">Concluídas</div>
+                </div>
+
+            </div>
+
+            <!-- Painéis inferiores -->
+            <div class="dash-grid">
+
+                <!-- Distribuição por status -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <span class="panel-title">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            Distribuição por Status
+                        </span>
+                    </div>
+                    <div class="panel-body" id="progressoStatus">
+                        <!-- preenchido pelo dashboard.js -->
+                    </div>
+                </section>
+
+                <!-- Distribuição por prioridade -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <span class="panel-title">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                            Distribuição por Prioridade
+                        </span>
+                    </div>
+                    <div class="panel-body" id="progressoPrioridade">
+                        <!-- preenchido pelo dashboard.js -->
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof renderSidebar === "function") {
+            renderSidebar("dashboard");
+        }
+
+        const dataHoje = document.getElementById("dataHoje");
+        if (dataHoje) {
+            dataHoje.textContent = new Date().toLocaleDateString("pt-BR", {
+                weekday: "long",
+                day: "numeric",
+                month: "long"
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
