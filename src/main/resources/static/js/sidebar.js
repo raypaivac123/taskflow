@@ -6,7 +6,7 @@ function renderSidebar(activePage) {
     const html = `
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <img src="img/logo.png" alt="Senac TaskFlow">
+        <img src="../img/logo-senac.png" alt="Senac TaskFlow">
       </div>
 
       <span class="sidebar-label">Menu</span>

@@ -123,22 +123,5 @@
 
 <script src="js/sidebar.js"></script>
 <script src="js/dashboard.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        if (typeof renderSidebar === "function") {
-            renderSidebar("dashboard");
-        }
-
-        const dataHoje = document.getElementById("dataHoje");
-        if (dataHoje) {
-            dataHoje.textContent = new Date().toLocaleDateString("pt-BR", {
-                weekday: "long",
-                day: "numeric",
-                month: "long"
-            });
-        }
-    });
-</script>
-
 </body>
 </html>

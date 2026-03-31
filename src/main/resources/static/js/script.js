@@ -6,8 +6,29 @@ const API = "http://localhost:8080/tarefas";
 // Guarda o filtro atual
 let statusAtual = "";
 
-// Carregar tarefas ao abrir a página
-window.onload = listarTarefas;
+// =============================================
+// Inicialização da página
+// =============================================
+document.addEventListener("DOMContentLoaded", function () {
+
+    // renderiza sidebar da página de tarefas
+    if (typeof renderSidebar === "function") {
+        renderSidebar("tarefas");
+    }
+
+    // preenche data do topo
+    const dataHoje = document.getElementById("dataHoje");
+    if (dataHoje) {
+        dataHoje.textContent = new Date().toLocaleDateString("pt-BR", {
+            weekday: "long",
+            day: "numeric",
+            month: "long"
+        });
+    }
+
+    // carrega tarefas
+    listarTarefas();
+});
 
 /* ============================
    LISTAR TAREFAS (GET)

@@ -57,12 +57,18 @@ html, body {
     padding: 28px 24px 20px;
     border-bottom: 1px solid rgba(255,255,255,.08);
     display: flex;
-    align-items: center;
+
+    justify-content: center; /* centraliza horizontalmente */
+    align-items: center;     /* centraliza verticalmente */
+
     gap: 12px;
 }
+
 .sidebar-logo img {
     width: 110px;
     filter: brightness(1.1);
+    display: block;
+    width: 140px;
 }
 
 .sidebar-label {
